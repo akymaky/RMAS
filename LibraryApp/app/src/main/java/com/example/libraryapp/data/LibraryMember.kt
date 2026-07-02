@@ -4,6 +4,6 @@ data class LibraryMember(
     val id: Int,
     val firstName: String,
     val lastName: String,
-    val yearOfRegistration: Int
-    //TODO: Add books the member read
+    val yearOfRegistration: Int,
+    var readBooks: List<ReadBook> = listOf(),
 )

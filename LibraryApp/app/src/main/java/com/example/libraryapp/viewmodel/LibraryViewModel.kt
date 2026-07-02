@@ -4,6 +4,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import com.example.libraryapp.data.Book
 import com.example.libraryapp.data.LibraryMember
+import com.example.libraryapp.data.ReadBook
 
 class LibraryViewModel : ViewModel() {
 
@@ -88,9 +89,20 @@ class LibraryViewModel : ViewModel() {
         books.value = books.value + newBook
     }
 
-    //TODO: Add function to add a book to a member
+    fun addReadBook(
+        member: LibraryMember,
+        bookId: Int,
+        rating: Int,
+    ) {
+        member.readBooks += ReadBook(bookId, rating)
+    }
 
-    //TODO: Add functions to count times borrowed and average rating
+    fun countBorrows(book: Book): Int {
+        return members.value.sumOf { member -> member.readBooks.count { it.bookId == book.id } }
+    }
 
-
+    fun bookAverageRating(book: Book): Double {
+        val ratings = members.value.flatMap { member -> member.readBooks.filter { it.bookId == book.id } }
+        return ratings.sumOf { it.rating }.toDouble() / ratings.size
+    }
 }

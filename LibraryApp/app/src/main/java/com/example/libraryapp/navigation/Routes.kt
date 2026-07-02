@@ -4,5 +4,7 @@ object Routes {
     const val MEMBER_LIST = "member_list"
     const val BOOKS = "books"
 
-    //TODO: Add missing routes
+    const val ADD_MEMBER = "add_member"
+
+    const val MEMBER_DETAILS = "member_details"
 }

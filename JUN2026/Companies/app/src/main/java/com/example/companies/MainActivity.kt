@@ -4,9 +4,12 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
 import com.example.companies.navigation.CompanyNavHost
 import com.example.companies.ui.theme.Lab4Theme
-import kotlin.getValue
 
 class MainActivity : ComponentActivity() {
 
@@ -19,9 +22,14 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             Lab4Theme {
-                CompanyNavHost(
-                    companyViewModel = companyViewModel
-                )
+                Surface(
+                    color = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    CompanyNavHost(
+                        companyViewModel = companyViewModel
+                    )
+                }
             }
         }
     }

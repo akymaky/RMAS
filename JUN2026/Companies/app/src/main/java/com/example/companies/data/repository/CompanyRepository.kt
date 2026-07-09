@@ -5,6 +5,7 @@ import com.example.companies.data.Employee
 import com.example.companies.data.local.dao.CompanyDao
 import com.example.companies.data.local.dao.EmployeeDao
 import com.example.companies.data.local.entity.CompanyEntity
+import com.example.companies.data.local.entity.EmployeeEntity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -34,9 +35,9 @@ class CompanyRepository(
 
     suspend fun seedInitialDataIfNeeded() {
         val companyCount = companyDao.getCompanyCount()
-        //val employeeCount = employeeDao.getEmployeeCount()
+        val employeeCount = employeeDao.getEmployeeCount()
 
-        if (companyCount == 0 /*&& employeeCount == 0*/) {
+        if (companyCount == 0 && employeeCount == 0) {
             val microsoftId = companyDao.insertCompany(
                 CompanyEntity(
                     name = "Microsoft",
@@ -50,7 +51,7 @@ class CompanyRepository(
                     city = "Mountain View"
                 )
             ).toInt()
-            /*
+
             employeeDao.insertEmployee(
                 EmployeeEntity(
                     companyId = microsoftId,
@@ -76,11 +77,32 @@ class CompanyRepository(
                     lastName = "Petrovic",
                     position = "QA Engineer"
                 )
-            )*/
+            )
         }
     }
 
-    //TODO: Insert a new company
+    suspend fun addCompany(name: String, city: String) {
+        companyDao.insertCompany(
+            CompanyEntity(
+                name = name,
+                city = city
+            )
+        )
+    }
 
-    //TODO: Insert a new employee for the selected company
+    suspend fun addEmployeeToSelectedCompany(
+        firstName: String,
+        lastName: String,
+        position: String,
+        companyId: Int
+    ) {
+        employeeDao.insertEmployee(
+            EmployeeEntity(
+                firstName = firstName,
+                lastName = lastName,
+                position = position,
+                companyId = companyId
+            )
+        )
+    }
 }

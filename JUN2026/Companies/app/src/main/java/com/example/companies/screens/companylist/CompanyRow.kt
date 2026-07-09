@@ -1,6 +1,5 @@
 package com.example.companies.screens.companylist
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -17,11 +16,11 @@ fun CompanyRow(
     onCompanyClick: (Company) -> Unit
 ) {
     Card(
+        onClick = {
+            onCompanyClick(company)
+        },
         modifier = Modifier
             .fillMaxWidth()
-            .clickable {
-                onCompanyClick(company)
-            }
     ) {
         Column(
             modifier = Modifier.padding(16.dp)

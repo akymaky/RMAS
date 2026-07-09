@@ -14,7 +14,6 @@ import com.example.companies.data.local.entity.EmployeeEntity
         CompanyEntity::class,
         EmployeeEntity::class
     ],
-    //TODO: Update version if entities are changed
     version = 3,
     exportSchema = true
 )

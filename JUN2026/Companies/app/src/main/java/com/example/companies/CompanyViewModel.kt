@@ -36,7 +36,9 @@ class CompanyViewModel(
         name: String,
         city: String
     ) {
-        //TODO: Add addCompany call
+        viewModelScope.launch {
+            repository.addCompany(name, city)
+        }
     }
 
     fun addEmployeeToSelectedCompany(
@@ -47,7 +49,12 @@ class CompanyViewModel(
         val companyId = selectedCompanyId.value ?: return
 
         viewModelScope.launch {
-            //TODO: Call proper repository call to add company
+            repository.addEmployeeToSelectedCompany(
+                firstName,
+                lastName,
+                position,
+                companyId
+            )
         }
     }
 }

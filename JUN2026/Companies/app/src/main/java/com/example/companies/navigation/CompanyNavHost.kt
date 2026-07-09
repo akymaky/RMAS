@@ -38,7 +38,10 @@ fun CompanyNavHost(
 
         composable(Routes.ADD_COMPANY) {
             AddCompanyScreen(
-                //TODO:Pass a function to save a company
+                onCompanySave = { name, city ->
+                    companyViewModel.addCompany(name, city)
+                    navController.popBackStack()
+                },
                 onBackClick = {
                     navController.popBackStack()
                 }
@@ -63,7 +66,10 @@ fun CompanyNavHost(
 
         composable(Routes.ADD_EMPLOYEE) {
             AddEmployeeScreen(
-                //TODO:Pass a function to add an employee,
+                onEmployeeSave = { firstName, lastName, position ->
+                    companyViewModel.addEmployeeToSelectedCompany(firstName, lastName, position)
+                    navController.popBackStack()
+                },
                 onBackClick = {
                     navController.popBackStack()
                 }

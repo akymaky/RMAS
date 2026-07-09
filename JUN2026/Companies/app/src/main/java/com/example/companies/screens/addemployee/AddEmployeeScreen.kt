@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -16,11 +18,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 
 @Composable
 fun AddEmployeeScreen(
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    onEmployeeSave: (String, String, String) -> Unit
 ) {
     var firstName by remember { mutableStateOf("") }
     var lastName by remember { mutableStateOf("") }
@@ -46,6 +50,10 @@ fun AddEmployeeScreen(
             value = firstName,
             onValueChange = { firstName = it },
             label = { Text("First name") },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions.Default.copy(
+                imeAction = ImeAction.Next
+            ),
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -53,6 +61,10 @@ fun AddEmployeeScreen(
             value = lastName,
             onValueChange = { lastName = it },
             label = { Text("Last name") },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions.Default.copy(
+                imeAction = ImeAction.Next
+            ),
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -60,12 +72,22 @@ fun AddEmployeeScreen(
             value = position,
             onValueChange = { position = it },
             label = { Text("Position") },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions.Default.copy(
+                imeAction = ImeAction.Done
+            ),
+            keyboardActions = KeyboardActions(
+                onDone = {
+                    if (isFormValid)
+                        onEmployeeSave(firstName, lastName, position)
+                }
+            ),
             modifier = Modifier.fillMaxWidth()
         )
 
         Button(
             onClick = {
-                //TODO: Save Employee
+                onEmployeeSave(firstName, lastName, position)
             },
             enabled = isFormValid,
             modifier = Modifier.fillMaxWidth()
